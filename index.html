@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evans | E-Commerce Growth Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: #0a0a0a;
+            --surface-2: #111113;
+            --border: #1f1f23;
+            --border-light: #2a2a30;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --text-dim: #71717a;
+            --accent: #7c3aed;
+            --accent-light: #a78bfa;
+            --accent-glow: rgba(124, 58, 237, 0.15);
+            --green: #10b981;
+            --green-bg: rgba(16, 185, 129, 0.08);
+            --radius: 14px;
+            --radius-lg: 22px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* ========== PRELOADER ========== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-text {
+            font-family: 'Space Grotesk', monospace;
+            color: var(--accent-light);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .preloader-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.1rem;
+            background: var(--accent-light);
+            animation: blink 0.8s step-end infinite;
+            vertical-align: text-bottom;
+            margin-left: 2px;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 18px 0;
+            transition: var(--transition);
+        }
+        .nav.scrolled {
+            background: rgba(5, 5, 5, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.4px;
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            letter-spacing: -0.1px;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            background: var(--accent) !important;
+            color: #fff !important;
+            padding: 10px 22px !important;
+            border-radius: 100px !important;
+            font-weight: 600 !important;
+            font-size: 0.84rem !important;
+            transition: var(--transition);
+        }
+        .nav-cta:hover {
+            background: #6d28d9 !important;
+            box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 101;
+        }
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 120px 0;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 750px;
+            height: 750px;
+            background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--green-bg);
+            color: var(--green);
+            padding: 7px 16px;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: -0.1px;
+        }
+        .hero-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.6rem, 5vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+        .hero h1 .typewriter-wrap {
+            color: var(--accent-light);
+        }
+        .hero h1 .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            height: clamp(2.6rem, 5vw, 4.2rem);
+            background: var(--accent-light);
+            animation: blink 0.8s step-end infinite;
+            vertical-align: text-bottom;
+            margin-left: 4px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.93rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            letter-spacing: -0.2px;
+            position: relative;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(124, 58, 237, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-light);
+        }
+        .btn-outline:hover {
+            border-color: #52525b;
+            background: var(--surface-2);
+        }
+
+        /* Floating buttons */
+        .floating-btns {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            animation: floatIn 0.6s ease forwards;
+            opacity: 0;
+        }
+        .float-btn:nth-child(1) { animation-delay: 0.1s; }
+        .float-btn:nth-child(2) { animation-delay: 0.25s; }
+        .float-btn:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .float-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        /* ========== SECTION HEADERS ========== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--accent-light);
+            margin-bottom: 14px;
+        }
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ========== SCROLL REVEAL ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--text-dim);
+            position: relative;
+            overflow: hidden;
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, var(--accent-glow) 0%, transparent 60%);
+        }
+        .about-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+        .about-content .highlight {
+            color: var(--accent-light);
+        }
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .about-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 24px;
+        }
+        .about-stat h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-light);
+            font-weight: 700;
+        }
+        .about-stat p {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin: 0;
+        }
+
+        /* ========== SERVICES GRID ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+        }
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 34px 28px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            border-color: #3f3f46;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--surface-2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 1.2rem;
+        }
+        .service-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.87rem;
+            line-height: 1.6;
+        }
+
+        /* ========== PORTFOLIO TABS ========== */
+        .portfolio-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .portfolio-tab {
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            transition: var(--transition);
+            letter-spacing: -0.1px;
+        }
+        .portfolio-tab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+        }
+        .portfolio-tab:hover:not(.active) {
+            border-color: #52525b;
+            color: var(--text);
+        }
+        .portfolio-panel {
+            display: none;
+            animation: fadeSlide 0.5s ease;
+        }
+        .portfolio-panel.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .portfolio-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .portfolio-card:hover {
+            border-color: #3f3f46;
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        .portfolio-video {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: var(--surface-2);
+            overflow: hidden;
+        }
+        .portfolio-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .portfolio-video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-2);
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+        .portfolio-info {
+            padding: 22px 24px;
+        }
+        .portfolio-tags {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .portfolio-tag {
+            background: var(--surface-2);
+            color: var(--text-muted);
+            padding: 4px 11px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+        .portfolio-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: -0.3px;
+        }
+        .portfolio-info p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+        .portfolio-metric {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--green);
+            font-weight: 600;
+            font-size: 0.82rem;
+            margin-top: 8px;
+        }
+
+        /* ========== PROCESS - STACKING (Original Style) ========== */
+        .workflow-wrapper {
+            position: relative;
+            padding-bottom: 8vh;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .stack-card {
+            position: sticky;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
+            padding: 36px 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 18px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 -8px 25px rgba(0,0,0,0.4);
+            transition: var(--transition);
+        }
+        .stack-card:nth-child(1) { top: 14vh; z-index: 1; }
+        .stack-card:nth-child(2) { top: 17vh; z-index: 2; }
+        .stack-card:nth-child(3) { top: 20vh; z-index: 3; }
+        .stack-card:nth-child(4) { top: 23vh; z-index: 4; }
+        .stack-card:nth-child(5) { top: 26vh; z-index: 5; }
+        .stack-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 -8px 35px var(--accent-glow);
+        }
+        .stack-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .stack-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .stack-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* ========== QUOTE SECTION (Original Style Multi-Step) ========== */
+        .quote-container {
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+        }
+        .quote-step {
+            display: none;
+        }
+        .quote-step.active {
+            display: block;
+            animation: fadeSlide 0.5s ease;
+        }
+        .quote-step h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 24px;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            resize: vertical;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+        .form-group textarea {
+            min-height: 100px;
+        }
+        .quote-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 28px;
+        }
+        .btn-back {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .btn-back:hover { color: var(--text); }
+        .btn-next, .btn-submit {
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-next:hover, .btn-submit:hover {
+            background: #6d28d9;
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.35);
+        }
+
+        /* ========== FAQ ========== */
+        .faq-subnav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        .faq-subtab {
+            padding: 9px 20px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .faq-subtab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .faq-subtab:hover:not(.active) {
+            border-color: #52525b;
+            color: var(--text);
+        }
+        .faq-panel {
+            display: none;
+            animation: fadeSlide 0.5s ease;
+        }
+        .faq-panel.active {
+            display: block;
+        }
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-question {
+            padding: 18px 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.93rem;
+            letter-spacing: -0.2px;
+            transition: var(--transition);
+            user-select: none;
+        }
+        .faq-question:hover {
+            color: var(--accent-light);
+        }
+        .faq-arrow {
+            font-size: 0.7rem;
+            transition: var(--transition);
+            color: var(--text-dim);
+        }
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+            color: var(--accent-light);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding: 0 22px 18px;
+        }
+        .faq-answer p {
+            color: var(--text-muted);
+            font-size: 0.87rem;
+            line-height: 1.6;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 36px 0;
+            text-align: center;
+        }
+        footer p {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+        footer a {
+            color: var(--accent-light);
+            transition: var(--transition);
+        }
+        footer a:hover { color: var(--text); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                inset: 0;
+                background: var(--bg);
+                justify-content: center;
+                align-items: center;
+                gap: 28px;
+                font-size: 1.1rem;
+            }
+            section { padding: 70px 0; }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .stack-card {
+                padding: 24px 22px;
+                min-height: 130px;
+            }
+            .stack-card h3 { font-size: 1.3rem; }
+            .floating-btns { bottom: 16px; right: 16px; }
+            .float-btn { width: 42px; height: 42px; font-size: 1rem; }
+            .about-stats { gap: 20px; }
+            .about-stat h3 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <span class="preloader-text" id="preloaderType"></span><span class="preloader-cursor"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Evans<span>.</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Work</a>
+                <a href="#process">Process</a>
+                <a href="#faq">FAQ</a>
+                <a href="#quote" class="nav-cta">Get a Quote</a>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Buttons -->
+    <div class="floating-btns">
+        <div class="float-btn" title="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+        <div class="float-btn" title="Get a Quote" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">💬</div>
+        <div class="float-btn" title="View Work" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">📁</div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <div class="hero-badge">• Available for new projects</div>
+                <h1>
+                    I build<br>
+                    <span class="typewriter-wrap" id="heroTypewriter"></span><span class="cursor-blink"></span>
+                </h1>
+                <p>The all-in-one technical and marketing partner. I build premium e-commerce experiences for brands and founders who want to convert shoppers and drive serious revenue.</p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-primary">View My Work →</a>
+                    <a href="#quote" class="btn btn-outline">Get a Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <span style="position:relative;z-index:1;">👨‍💻</span>
+                </div>
+                <div class="about-content reveal">
+                    <h2>Hey, I'm <span class="highlight">Evans</span></h2>
+                    <p>I'm an e-commerce growth specialist who bridges the gap between stunning design and revenue-driving technology. Over the past 5+ years, I've helped DTC brands, startups, and established businesses transform their online stores into conversion engines.</p>
+                    <p>I don't just build stores — I architect growth systems. From custom Shopify themes to full-stack marketing automation, every project is treated like my own business.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <h3>85+</h3>
+                            <p>Stores Launched</p>
+                        </div>
+                        <div class="about-stat">
+                            <h3>$12M+</h3>
+                            <p>Client Revenue Generated</p>
+                        </div>
+                        <div class="about-stat">
+                            <h3>98%</h3>
+                            <p>Client Retention</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" style="background: var(--surface);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">What I Do</div>
+                <h2>The Growth Arsenal</h2>
+                <p>Everything your store needs to scale — handled in-house.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">🎨</div>
+                    <h3>Bespoke Design</h3>
+                    <p>Every pixel earns its place. Custom layouts engineered around how real shoppers move and interact.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🔧</div>
+                    <h3>Infrastructure & Security</h3>
+                    <p>Hardened, PCI-conscious database architectures and secure checkout pipelines you can trust at scale.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">📊</div>
+                    <h3>Revenue Automation</h3>
+                    <p>Deploying deep revenue loops, abandoned cart recoveries, and segmented customer email workflows.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🚀</div>
+                    <h3>ROI-Driven Traffic</h3>
+                    <p>Configuring clean, conversion-focused Meta pixels and Google Ads tags to feed your store data-driven scaling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio with Tabs -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Selected Work</div>
+                <h2>Portfolio by Platform</h2>
+                <p>Click a platform to see relevant case studies.</p>
+            </div>
+            <div class="portfolio-tabs reveal">
+                <div class="portfolio-tab active" data-tab="shopify">🛒 Shopify</div>
+                <div class="portfolio-tab" data-tab="wix">⚡ Wix Studio</div>
+                <div class="portfolio-tab" data-tab="squarespace">⬛ Squarespace</div>
+            </div>
+
+            <!-- Shopify Panel -->
+            <div class="portfolio-panel active" id="panel-shopify">
+                <div class="portfolio-grid">
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-video">
+                            <!-- REPLACE WITH YOUR YOUTUBE URL -->
+                            <iframe src="https://www.youtube.com/embed/YOUR_SHOPIFY_VIDEO_1" title="Shopify Project 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Shopify</span>
+                                <span class="portfolio-tag">Custom Theme</span>
+                                <span class="portfolio-tag">Klaviyo</span>
+                            </div>
+                            <h3>Luxe Skincare — Full Store Build</h3>
+                            <p>Complete redesign with custom Liquid theme, conversion-optimized product pages, and automated email flows.</p>
+                            <div class="portfolio-metric">📈 3.2x ROAS within 60 days</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-video">
+                            <iframe src="https://www.youtube.com/embed/YOUR_SHOPIFY_VIDEO_2" title="Shopify Project 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Shopify</span>
+                                <span class="portfolio-tag">Headless</span>
+                                <span class="portfolio-tag">API</span>
+                            </div>
+                            <h3>Premium Jewelry — Headless Commerce</h3>
+                            <p>Custom storefront with Shopify headless API, dynamic 3D product viewer, and advanced cart logic.</p>
+                            <div class="portfolio-metric">📈 +180% avg order value</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wix Panel -->
+            <div class="portfolio-panel" id="panel-wix">
+                <div class="portfolio-grid">
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-video">
+                            <iframe src="https://www.youtube.com/embed/YOUR_WIX_VIDEO_1" title="Wix Project 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Wix Studio</span>
+                                <span class="portfolio-tag">Velo</span>
+                                <span class="portfolio-tag">Animations</span>
+                            </div>
+                            <h3>Streetwear Brand — Wix to Scale</h3>
+                            <p>Migrated from basic template to custom Wix Studio build with dynamic product filtering and checkout optimization.</p>
+                            <div class="portfolio-metric">📈 +215% conversion rate</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-video">
+                            <iframe src="https://www.youtube.com/embed/YOUR_WIX_VIDEO_2" title="Wix Project 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Wix Studio</span>
+                                <span class="portfolio-tag">Memberships</span>
+                                <span class="portfolio-tag">SEO</span>
+                            </div>
+                            <h3>Fitness Membership — Gated Content</h3>
+                            <p>Built membership portal with gated video content, recurring billing, and personalized dashboards.</p>
+                            <div class="portfolio-metric">📈 500+ members in 30 days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Squarespace Panel -->
+            <div class="portfolio-panel" id="panel-squarespace">
+                <div class="portfolio-grid">
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-video">
+                            <iframe src="https://www.youtube.com/embed/YOUR_SQUARESPACE_VIDEO_1" title="Squarespace Project 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Squarespace</span>
+                                <span class="portfolio-tag">Custom CSS</span>
+                                <span class="portfolio-tag">SEO</span>
+                            </div>
+                            <h3>Home Decor — Squarespace Optimization</h3>
+                            <p>SEO overhaul, custom CSS injections, and Google Shopping feed setup that doubled organic traffic.</p>
+                            <div class="portfolio-metric">📈 2x organic traffic in 90 days</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card reveal">
+                        <div class="portfolio-video">
+                            <iframe src="https://www.youtube.com/embed/YOUR_SQUARESPACE_VIDEO_2" title="Squarespace Project 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Squarespace</span>
+                                <span class="portfolio-tag">Email Campaigns</span>
+                                <span class="portfolio-tag">Branding</span>
+                            </div>
+                            <h3>Artisan Bakery — Brand & Store</h3>
+                            <p>Full brand identity + Squarespace store with local delivery integration and email marketing setup.</p>
+                            <div class="portfolio-metric">📈 40% repeat customer rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process - Original Stacking Style -->
+    <section id="process" style="background: var(--surface);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">How I Work</div>
+                <h2>The Road to Scale</h2>
+                <p>A seamless, 5-phase framework to launch and optimize.</p>
+            </div>
+            <div class="workflow-wrapper">
+                <div class="stack-card reveal">
+                    <div class="stack-subtitle">Phase 01</div>
+                    <h3>The Fit Check & Discovery</h3>
+                    <p>We kick off with a strategy session to dive deep into your e-commerce goals, target audience, and current pain points.</p>
+                </div>
+                <div class="stack-card reveal">
+                    <div class="stack-subtitle">Phase 02</div>
+                    <h3>Growth Proposal & Strategy</h3>
+                    <p>I build a custom, tailored proposal outlining the exact design overhaul, tech integrations, and marketing funnels needed to scale.</p>
+                </div>
+                <div class="stack-card reveal">
+                    <div class="stack-subtitle">Phase 03</div>
+                    <h3>Design & Implementation</h3>
+                    <p>Crafting a stunning, high-converting store layout, mapping out the customer journey, and injecting custom branding.</p>
+                </div>
+                <div class="stack-card reveal">
+                    <div class="stack-subtitle">Phase 04</div>
+                    <h3>The Marketing Launchpad</h3>
+                    <p>Setting up email automated flows, optimizing on-page SEO, and configuring your tracking pixels/ads for immediate momentum.</p>
+                </div>
+                <div class="stack-card reveal">
+                    <div class="stack-subtitle">Phase 05</div>
+                    <h3>Launch & Scale</h3>
+                    <p>We run a rigorous pre-launch QA check, flip the switch to live, and provide an ongoing marketing roadmap to keep scaling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">FAQ</div>
+                <h2>Got Questions?</h2>
+                <p>Everything you need to know before we start.</p>
+            </div>
+            <div class="faq-subnav reveal">
+                <div class="faq-subtab active" data-faq="pricing">💰 Pricing</div>
+                <div class="faq-subtab" data-faq="strategy">🎯 Strategy</div>
+                <div class="faq-subtab" data-faq="service">🛠️ Service Details</div>
+            </div>
+
+            <!-- Pricing FAQ -->
+            <div class="faq-panel active" id="faq-pricing">
+                <div class="faq-item reveal">
+                    <div class="faq-question">How much does a typical project cost? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Projects typically range from $3,000 to $25,000 depending on complexity, platform, and scope. A full store build with marketing setup averages $8,000–$15,000. I provide a detailed quote after our discovery call.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">Do you offer payment plans? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Yes, I offer 50/50 split payments — 50% upfront and 50% upon launch. For larger projects, we can arrange milestone-based payments over 3–4 installments.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">What's included in the price? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Every project includes design, development, basic SEO setup, mobile optimization, and 30 days of post-launch support. Marketing automation and advanced integrations are quoted separately.</p></div>
+                </div>
+            </div>
+
+            <!-- Strategy FAQ -->
+            <div class="faq-panel" id="faq-strategy">
+                <div class="faq-item reveal">
+                    <div class="faq-question">How do you approach a new project? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Every project begins with a deep-dive discovery session. I analyze your market, competitors, current analytics, and customer behavior before proposing a tailored strategy aligned to your revenue goals.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">What if I'm not sure which platform to use? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>That's part of the strategy phase! I'll recommend the best platform based on your product type, growth goals, budget, and technical requirements. Shopify for scale, Wix for flexibility, Squarespace for simplicity.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">How long until I see results? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Most clients see measurable improvements within 30–60 days post-launch. Conversion rate optimization shows immediate impact, while SEO and organic traffic build over 3–6 months.</p></div>
+                </div>
+            </div>
+
+            <!-- Service Details FAQ -->
+            <div class="faq-panel" id="faq-service">
+                <div class="faq-item reveal">
+                    <div class="faq-question">Do you work with existing stores or only new builds? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Both! I handle full store builds from scratch, complete redesigns, and targeted optimization for existing stores. If your store is underperforming, I'll audit and fix the leaks.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">What's your typical timeline? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Full store builds take 4–8 weeks. Optimization projects take 2–4 weeks. Rush delivery (2–3 weeks) is available at a premium. Timeline depends on scope and feedback speed.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-question">Do you offer ongoing support? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer"><p>Yes! I offer monthly retainer packages for ongoing optimization, marketing management, and technical support. Retainers start at $1,500/month with priority support.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section - Original Multi-Step Style -->
+    <section id="quote" style="background: var(--surface);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Start Your Project</div>
+                <h2>Get a Quote</h2>
+                <p>Your scaling adventure starts here. Fill out the brief below.</p>
+            </div>
+            <div class="quote-container reveal">
+                <!-- Step 1 -->
+                <div class="quote-step active" id="quote-step-1">
+                    <h3>What is your company / project?</h3>
+                    <div class="form-group">
+                        <label>Brand Name</label>
+                        <input type="text" placeholder="Your brand name">
+                    </div>
+                    <div class="form-group">
+                        <label>Current Website URL</label>
+                        <input type="url" placeholder="https://yourbrand.com">
+                    </div>
+                    <div class="quote-nav">
+                        <div></div>
+                        <button class="btn-next" onclick="quoteNext(1)">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="quote-step" id="quote-step-2">
+                    <h3>Which platform are we optimizing?</h3>
+                    <div class="form-group">
+                        <select>
+                            <option>Shopify</option>
+                            <option>Wix Studio</option>
+                            <option>Squarespace</option>
+                            <option>I need help deciding</option>
+                        </select>
+                    </div>
+                    <div class="quote-nav">
+                        <button class="btn-back" onclick="quotePrev(2)">← Back</button>
+                        <button class="btn-next" onclick="quoteNext(2)">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="quote-step" id="quote-step-3">
+                    <h3>What services do you need?</h3>
+                    <div class="form-group">
+                        <select>
+                            <option>Full Store Build + Marketing Setup</option>
+                            <option>Design & Branding Only</option>
+                            <option>SEO & Ads Optimization Only</option>
+                            <option>Store Audit & Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Budget Range</label>
+                        <select>
+                            <option>$3,000 – $5,000</option>
+                            <option>$5,000 – $10,000</option>
+                            <option>$10,000 – $20,000</option>
+                            <option>$20,000+</option>
+                        </select>
+                    </div>
+                    <div class="quote-nav">
+                        <button class="btn-back" onclick="quotePrev(3)">← Back</button>
+                        <button class="btn-next" onclick="quoteNext(3)">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="quote-step" id="quote-step-4">
+                    <h3>Your contact details</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@yourbrand.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Anything else I should know?</label>
+                        <textarea placeholder="Tell me about your goals, timeline, or any specific requirements..."></textarea>
+                    </div>
+                    <div class="quote-nav">
+                        <button class="btn-back" onclick="quotePrev(4)">← Back</button>
+                        <button class="btn-submit" onclick="submitQuote()">Submit Brief →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Evans. E-Commerce Growth Specialist. <a href="mailto:hello@evans.studio">hello@evans.studio</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== PRELOADER ==========
+        const preloaderLines = [
+            "> Initializing store diagnostics...",
+            "> Bypassing standard templates...",
+            "> Calibrating revenue engines...",
+            "> Systems Online: Welcome."
+        ];
+        let plLine = 0, plChar = 0;
+        const preloaderTypeEl = document.getElementById('preloaderType');
+        const preloaderEl = document.getElementById('preloader');
+
+        function typePreloader() {
+            if (plLine < preloaderLines.length) {
+                if (plChar < preloaderLines[plLine].length) {
+                    preloaderTypeEl.innerHTML += preloaderLines[plLine].charAt(plChar);
+                    plChar++;
+                    setTimeout(typePreloader, 25);
+                } else {
+                    preloaderTypeEl.innerHTML += '\n';
+                    plLine++;
+                    plChar = 0;
+                    setTimeout(typePreloader, 250);
+                }
+            } else {
+                setTimeout(() => {
+                    preloaderEl.classList.add('hidden');
+                }, 600);
+            }
+        }
+        window.addEventListener('load', () => setTimeout(typePreloader, 400));
+
+        // ========== HERO TYPEWRITER ==========
+        const heroPhrases = [
+            "high-converting stores.",
+            "winning e-commerce experiences.",
+            "revenue-driven platforms.",
+            "scalable Shopify stores.",
+            "data-driven marketing funnels."
+        ];
+        let phraseIndex = 0;
+        let heroChar = 0;
+        let isDeleting = false;
+        const heroTypewriterEl = document.getElementById('heroTypewriter');
+
+        function typeHero() {
+            const currentPhrase = heroPhrases[phraseIndex];
+            if (!isDeleting) {
+                heroTypewriterEl.textContent = currentPhrase.substring(0, heroChar + 1);
+                heroChar++;
+                if (heroChar === currentPhrase.length) {
+                    isDeleting = true;
+                    setTimeout(typeHero, 2000);
+                    return;
+                }
+            } else {
+                heroTypewriterEl.textContent = currentPhrase.substring(0, heroChar - 1);
+                heroChar--;
+                if (heroChar === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % heroPhrases.length;
+                }
+            }
+            setTimeout(typeHero, isDeleting ? 35 : 70);
+        }
+        setTimeout(typeHero, 1800);
+
+        // ========== NAV SCROLL ==========
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        mobileToggle.addEventListener('click', () => navLinks.classList.toggle('mobile-open'));
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('mobile-open'));
+        });
+
+        // ========== SCROLL REVEAL ==========
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // ========== PORTFOLIO TABS ==========
+        const portfolioTabs = document.querySelectorAll('.portfolio-tab');
+        const portfolioPanels = document.querySelectorAll('.portfolio-panel');
+        portfolioTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                portfolioTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const target = tab.getAttribute('data-tab');
+                portfolioPanels.forEach(panel => panel.classList.remove('active'));
+                document.getElementById(`panel-${target}`).classList.add('active');
+            });
+        });
+
+        // ========== FAQ TABS ==========
+        const faqSubtabs = document.querySelectorAll('.faq-subtab');
+        const faqPanels = document.querySelectorAll('.faq-panel');
+        faqSubtabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                faqSubtabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const target = tab.getAttribute('data-faq');
+                faqPanels.forEach(panel => panel.classList.remove('active'));
+                document.getElementById(`faq-${target}`).classList.add('active');
+            });
+        });
+
+        // ========== FAQ ACCORDION ==========
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isOpen = item.classList.contains('open');
+                // Close all in same panel
+                const panel = item.closest('.faq-panel');
+                panel.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // ========== MULTI-STEP QUOTE ==========
+        function quoteNext(current) {
+            document.getElementById(`quote-step-${current}`).classList.remove('active');
+            document.getElementById(`quote-step-${current + 1}`).classList.add('active');
+            document.querySelector('.quote-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function quotePrev(current) {
+            document.getElementById(`quote-step-${current}`).classList.remove('active');
+            document.getElementById(`quote-step-${current - 1}`).classList.add('active');
+            document.querySelector('.quote-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function submitQuote() {
+            const step4 = document.getElementById('quote-step-4');
+            step4.innerHTML = '<div style="text-align:center;padding:30px 0;"><h3 style="color:var(--green);margin-bottom:12px;">✓ Brief Submitted!</h3><p style="color:var(--text-muted);">I\'ll review your project and respond within 24 hours.</p></div>';
+            step4.classList.add('active');
+            setTimeout(() => {
+                step4.innerHTML = `
+                    <h3>Your contact details</h3>
+                    <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe"></div>
+                    <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@yourbrand.com"></div>
+                    <div class="form-group"><label>Anything else I should know?</label><textarea placeholder="Tell me about your goals, timeline, or any specific requirements..."></textarea></div>
+                    <div class="quote-nav"><button class="btn-back" onclick="quotePrev(4)">← Back</button><button class="btn-submit" onclick="submitQuote()">Submit Brief →</button></div>
+                `;
+                document.getElementById('quote-step-1').classList.add('active');
+                step4.classList.remove('active');
+            }, 3500);
+        }
+
+        // ========== SMOOTH SCROLL FOR NAV LINKS ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
